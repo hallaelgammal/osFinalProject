@@ -152,8 +152,6 @@ vmprint_walk(pagetable_t pagetable, int level, uint64 base_va)
       uint64 va = base_va | ((uint64)i << (12 + 9 * level));
       uint64 pa = PTE2PA(pte);
 
-      // Indentation
-      printf(" ");
       for (int d = 0; d < 3 - level; d++) {
         if (d > 0)
           printf(" ");
@@ -163,7 +161,6 @@ vmprint_walk(pagetable_t pagetable, int level, uint64 base_va)
       printf("%p: pte %p pa %p\n",
              (void *)va, (void *)pte, (void *)pa);
 
-      // Recurse only for non-leaf entries
       if ((pte & (PTE_R | PTE_W | PTE_X)) == 0 && level > 0) {
         vmprint_walk((pagetable_t)pa, level - 1, va);
       }

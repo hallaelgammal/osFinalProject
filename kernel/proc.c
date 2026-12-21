@@ -131,7 +131,7 @@ found:
     release(&p->lock);
     return 0;
   }
-  // Allocate the shared usyscall page.
+
   if((p->usyscall = (struct usyscall *)kalloc()) == 0){
     freeproc(p);
     release(&p->lock);
@@ -211,7 +211,7 @@ proc_pagetable(struct proc *p)
     uvmfree(pagetable, 0);
     return 0;
   }
-    // Map the usyscall page read-only for user code.
+ //map the usyscall page ronly
   if(mappages(pagetable, USYSCALL, PGSIZE,
               (uint64)(p->usyscall), PTE_R | PTE_U) < 0){
     uvmunmap(pagetable, TRAMPOLINE, 1, 0);
