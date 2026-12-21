@@ -151,12 +151,9 @@ vmprint_walk(pagetable_t pagetable, int level, uint64 base_va)
     if (pte & PTE_V) {
       uint64 va = base_va | ((uint64)i << (12 + 9 * level));
       uint64 pa = PTE2PA(pte);
-
-      for (int d = 0; d < 3 - level; d++) {
-        if (d > 0)
-          printf(" ");
-        printf("..");
-      }
+//c
+            for (int d = 0; d < 3 - level; d++)
+        printf(" ..");
 
       printf("%p: pte %p pa %p\n",
              (void *)va, (void *)pte, (void *)pa);
